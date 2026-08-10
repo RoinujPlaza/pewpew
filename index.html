@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROINUJ Loading</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="loading-screen" id="loader">
+    <div class="logo">ROINUJ</div>
+    <div class="slider-line">
+      <div class="progress" id="progress"></div>
+    </div>
+    <div class="subtext" id="subtext">
+      <span id="stepLabel">BOOTING SYSTEM...</span>
+    </div>
+    <button class="press-start" id="pressStart" type="button">
+      <span>PRESS TO START</span>
+    </button>
+  </div>
+
+  <!-- Next page screen -->
+  <div class="main-screen" id="mainScreen" aria-hidden="true">
+    <div class="main-layout">
+      <div class="main-panel">
+        <div class="main-logo">ROINUJ</div>
+        <div class="menu-panel">
+          <ul class="menu-list">
+            <li><a class="menu-item" href="continue-game.html">CONTINUE GAME</a></li>
+            <li><a class="menu-item" href="marketplace.html">MARKETPLACE</a></li>
+            <li><a class="menu-item" href="continue-game.html">GUIDANCE</a></li>
+            <li><a class="menu-item" href="continue-game.html">QUEST BOARD</a></li>
+            <li><a class="menu-item" href="continue-game.html">WORLD MAP</a></li>
+          </ul>
+          <div class="main-footer">© 2026 HOUND ARCHIVES™ · ALL RIGHTS RESERVED</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script/script.js"></script>
+</body>
+</html>

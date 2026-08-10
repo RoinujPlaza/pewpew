@@ -1,0 +1,141 @@
+/* Continue page styles (organized like styles.css) */
+
+/* Theme variables for this page */
+:root {
+  --gold: #d4c49a;
+  --white: #f7f7f7;
+  --left-img-width: 250px; /* adjust this to resize the left character */
+  --left-img-left: -350px;  /* horizontal offset for the image (negative = more left) */
+  --left-img-top: 100px;     /* vertical position for the image (use percent or px) */
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+/* Page background and base type */
+body {
+  background: url('../image/pixelscreen.jpg') center/cover no-repeat fixed #000;
+  color: var(--white);
+}
+
+.continue-inner {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.left-figure {
+  flex: 0 0 320px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: relative; /* container for absolute-positioned image */
+  cursor: pointer;
+}
+
+.right-area {
+  flex: 1 1 500px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  min-height: 360px;
+}
+
+.cloud {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.cloud .character-right {
+  position: absolute;
+  right: 12%;
+  bottom: 22%;
+  width: 220px;
+  max-width: 40%;
+  height: auto;
+  transform: translateY(0%);
+  filter: drop-shadow(0 12px 18px rgba(0,0,0,0.6));
+}
+
+.left-figure:hover .char-default,
+.left-figure:hover .char-hover {
+  transform: translateY(calc(-50% - 2px));
+  filter: drop-shadow(0 14px 24px rgba(8, 8, 8, 0.75));
+}
+
+.left-figure.moved .char-default {
+  opacity: 0;
+}
+
+.left-figure.moved .char-hover {
+  opacity: 1;
+}
+
+.left-figure.moved img {
+  transform: translateY(-50%);
+  filter: drop-shadow(0 22px 38px rgba(0, 0, 0, 0.85));
+}
+
+.left-figure img {
+  width: var(--left-img-width);
+  max-width: 100%;
+  height: auto;
+  border-radius: 0;
+  box-shadow: none;
+  mix-blend-mode: normal; /* ensure image appears above background */
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,0.6));
+  position: absolute;
+  left: var(--left-img-left);
+  top: var(--left-img-top);
+  transform: translateY(-50%);
+}
+
+.left-figure img.char-hover {
+  opacity: 0;
+}
+
+.left-figure.hover img.char-hover {
+  opacity: 1;
+}
+
+.left-figure.hover img.char-default {
+  opacity: 0;
+}
+
+
+
+/* Responsive: stack on small screens */
+@media (max-width: 760px) {
+  .continue-inner {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .left-figure {
+    flex-basis: auto;
+  }
+
+  .left-figure img {
+    width: 220px;
+    border-radius: 0;
+    box-shadow: none;
+    mix-blend-mode: normal;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.55));
+    /* reset positioning on small screens to stack nicely */
+    position: static;
+    transform: none;
+  }
+
+  .right-area h1 {
+    font-size: 1.4rem;
+  }
+}
